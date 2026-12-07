@@ -1,0 +1,203 @@
+==============================================
+ KCNA II — MAIN LAB ACCEPTANCE AUDIT
+ Author: Tariq Hussain
+==============================================
+========== TASK 1: CLUSTER ==========
+NAME                  STATUS   ROLES           AGE   VERSION   ZONE
+aiops-control-plane   Ready    control-plane   47m   v1.30.0   
+aiops-worker          Ready    <none>          47m   v1.30.0   zone-a
+aiops-worker2         Ready    <none>          47m   v1.30.0   zone-b
+node/aiops-control-plane condition met
+node/aiops-worker condition met
+node/aiops-worker2 condition met
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+aiops/scorer:1.0.0   61167f192c4c        181MB         44.1MB        
+aiops/scorer:1.1.0   9423653b8983        181MB         44.1MB        
+========== TASK 2: GOVERNANCE ==========
+NAME                        AGE   REQUEST                                                                                                                  LIMIT
+resourcequota/aiops-quota   36m   persistentvolumeclaims: 1/4, pods: 4/20, requests.cpu: 200m/2, requests.memory: 256Mi/2Gi, requests.storage: 256Mi/5Gi   limits.cpu: 950m/4, limits.memory: 512Mi/4Gi
+
+NAME                        CREATED AT
+limitrange/aiops-defaults   2026-12-07T19:03:44Z
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      36m
+configmap/scorer-config      4      36m
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+scorer   3/3     3            3           36m
+========== TASK 3: SCHEDULING ==========
+NAME                      READY   STATUS      RESTARTS   AGE   IP               NODE            NOMINATED NODE   READINESS GATES
+model-retrain-mjdvx       0/1     Completed   0          31m   192.168.29.9     aiops-worker2   <none>           <none>
+model-retrain-qwspt       0/1     Completed   0          31m   192.168.29.10    aiops-worker2   <none>           <none>
+model-retrain-xnxvv       0/1     Completed   0          31m   192.168.29.8     aiops-worker2   <none>           <none>
+redis-0                   1/1     Running     0          22m   192.168.168.80   aiops-worker    <none>           <none>
+scorer-7d4657b894-29v28   1/1     Running     0          15m   192.168.168.86   aiops-worker    <none>           <none>
+scorer-7d4657b894-9xb4w   1/1     Running     0          12m   192.168.29.21    aiops-worker2   <none>           <none>
+scorer-7d4657b894-sxqsq   1/1     Running     0          12m   192.168.29.22    aiops-worker2   <none>           <none>
+NAME                           STATUS     COMPLETIONS   DURATION   AGE
+job.batch/drift-check-manual   Complete   1/1           5s         31m
+job.batch/model-retrain        Complete   3/3           26s        31m
+
+NAME                        SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/drift-check   */2 * * * *   <none>     True      0        <none>          31m
+========== TASK 4: DELIVERY ==========
+deployment.apps/scorer 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+5         release 9.9.9
+6         release 1.1.0
+7         release 1.1.0
+8         release 1.1.0
+9         release 1.1.0
+
+NAME         MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+scorer-pdb   2               N/A               1                     28m
+========== TASK 5: PERSISTENCE ==========
+NAME                     READY   AGE
+statefulset.apps/redis   1/1     23m
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-redis-0   Bound    pvc-308a3781-e747-45b8-ba71-62b1e013c088   256Mi      RWO            standard       <unset>                 23m
+PONG
+7
+========== TASK 6: NETWORK SECURITY ==========
+NAME                               CLASS   HOSTS                ADDRESS     PORTS   AGE
+ingress.networking.k8s.io/scorer   nginx   scorer.aiops.local   localhost   80      20m
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/redis    ClusterIP   None            <none>        6379/TCP   23m
+service/scorer   ClusterIP   10.96.189.139   <none>        80/TCP     36m
+
+NAME                                                           POD-SELECTOR   AGE
+networkpolicy.networking.k8s.io/allow-redis-from-scorer        app=redis      18m
+networkpolicy.networking.k8s.io/allow-scorer-from-ingress      app=scorer     18m
+networkpolicy.networking.k8s.io/allow-scorer-from-probes       app=scorer     18m
+networkpolicy.networking.k8s.io/allow-scorer-from-prometheus   app=scorer     75s
+networkpolicy.networking.k8s.io/default-deny-ingress           <none>         18m
+========== TASK 7: ACCESS CONTROL ==========
+NAME                            SECRETS   AGE
+serviceaccount/aiops-observer   0         15m
+serviceaccount/default          0         36m
+
+NAME                                                  CREATED AT
+role.rbac.authorization.k8s.io/observer               2026-12-07T19:24:45Z
+role.rbac.authorization.k8s.io/prometheus-discovery   2026-12-07T19:37:19Z
+
+NAME                                                         ROLE                        AGE
+rolebinding.rbac.authorization.k8s.io/observer-binding       Role/observer               15m
+rolebinding.rbac.authorization.k8s.io/prometheus-discovery   Role/prometheus-discovery   3m6s
+NAME         STATUS   AGE    LABELS
+aiops        Active   36m    kubernetes.io/metadata.name=aiops,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=latest,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted,team=aiops
+monitoring   Active   3m6s   kubernetes.io/metadata.name=monitoring,pod-security.kubernetes.io/enforce=restricted
+========== TASK 8: OBSERVABILITY ==========
+NAME                  CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+aiops-control-plane   187m         9%     863Mi           22%       
+aiops-worker          108m         5%     562Mi           14%       
+aiops-worker2         77m          3%     412Mi           10%       
+NAME                      CPU(cores)   MEMORY(bytes)   
+redis-0                   7m           5Mi             
+scorer-7d4657b894-29v28   2m           25Mi            
+scorer-7d4657b894-9xb4w   1m           23Mi            
+scorer-7d4657b894-sxqsq   2m           23Mi            
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+scorer   Deployment/scorer   cpu: 2%/60%   3         6         3          12m
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/prometheus   1/1     1            1           3m7s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/prometheus-665dbcf69b-bst97   1/1     Running   0          3m7s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/prometheus   ClusterIP   10.96.209.119   <none>        9090/TCP   3m7s
+{
+  "job": "prometheus",
+  "pod": null,
+  "health": "up"
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-9xb4w",
+  "health": "up"
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-sxqsq",
+  "health": "up"
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-29v28",
+  "health": "up"
+}
+[]
+========== PROJECT INVENTORY ==========
+app/Dockerfile
+app/app.py
+evidence/main-lab-acceptance.log
+evidence/task1-calico-apply.log
+evidence/task1-verification.log
+evidence/task2-readiness-fault.log
+evidence/task2-verification.log
+evidence/task3-drift.log
+evidence/task3-placement.log
+evidence/task3-retrain.log
+evidence/task3-verification.log
+evidence/task4-broken-release.log
+evidence/task4-drain.log
+evidence/task4-rollout-history.log
+evidence/task4-rollout-traffic.jsonl
+evidence/task4-verification.log
+evidence/task5-persistence.log
+evidence/task5-score-requests.jsonl
+evidence/task6-ingress.log
+evidence/task6-networkpolicy.log
+evidence/task7-verification.log
+evidence/task8-alert-validation.log
+evidence/task8-alerts-baseline.json
+evidence/task8-alerts-firing.json
+evidence/task8-alerts-recovered.json
+evidence/task8-hpa-samples.log
+evidence/task8-load-1.log
+evidence/task8-load-2.log
+evidence/task8-load-3.log
+evidence/task8-memory-safety.log
+evidence/task8-metrics-baseline.log
+evidence/task8-prometheus-deployment.log
+evidence/task8-prometheus-image.log
+evidence/task8-prometheus-import-repair.log
+evidence/task8-prometheus-rules.json
+evidence/task8-prometheus-targets.json
+evidence/task8-scale-out.log
+evidence/task8-targets-recovered.json
+k8s/01-namespace.yaml
+k8s/02-config.yaml
+k8s/03-scorer.yaml
+k8s/04-spread-patch.yaml
+k8s/05-placement-test.yaml
+k8s/06-retrain-job.yaml
+k8s/07-drift-cronjob.yaml
+k8s/08-pdb.yaml
+k8s/09-redis.yaml
+k8s/10-ingress.yaml
+k8s/11-netpol.yaml
+k8s/12-rbac.yaml
+k8s/13-hpa.yaml
+k8s/14-prometheus.yaml
+k8s/calico.yaml
+k8s/ingress-nginx.yaml
+k8s/metrics-server.yaml
+========== EVIDENCE FILE COUNT ==========
+36
+========== RESOURCE SAFETY ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       199Mi        34Mi       1.4Gi       1.3Gi
+Swap:          2.0Gi       276Mi       1.7Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   20G  9.0G  68% /
+NAME            TYPE SIZE USED PRIO
+/swapfile-kcna2 file   2G 277M   -1
+==============================================
+ MAIN LAB ACCEPTANCE AUDIT COMPLETED
+==============================================

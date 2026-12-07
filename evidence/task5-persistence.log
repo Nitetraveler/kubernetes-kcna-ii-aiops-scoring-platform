@@ -1,0 +1,14 @@
+Counter before replacement: 5
+Counter after replacement:  5
+Pod UID: 75361e64-b060-44d5-acf3-75a2b7b8d137 -> a7f04580-8e4b-432f-bd85-70f09236c2a3
+PVC UID: 308a3781-e747-45b8-ba71-62b1e013c088 -> 308a3781-e747-45b8-ba71-62b1e013c088
+{
+  "service": "anomaly-scorer",
+  "version": "1.1.0",
+  "model": "zscore",
+  "pod": "scorer-789559d659-btr4z",
+  "node": "aiops-worker",
+  "redis_configured": true,
+  "uptime_s": 14.9
+}
+PASS: Task 5 complete

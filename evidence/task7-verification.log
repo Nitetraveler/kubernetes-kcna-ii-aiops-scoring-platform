@@ -1,0 +1,38 @@
+7.2 — Check observer permissions
+get pods                       namespace=aiops    yes
+get pods --subresource=log     namespace=aiops    yes
+list deployments.apps          namespace=aiops    yes
+get secrets                    namespace=aiops    no
+delete pods                    namespace=aiops    no
+patch deployments.apps         namespace=aiops    no
+list pods                      namespace=default  no
+7.3 — Verify the same permissions through the API
+scorer ready=3
+Observer listing Secrets: HTTP 403
+7.4 — Preview and apply restricted admission
+namespace/aiops labeled (server dry run)
+namespace/aiops labeled
+7.5 — Verify direct Pod rejection
+Error from server (Forbidden): pods "psa-test" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "psa-test" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "psa-test" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "psa-test" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "psa-test" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+Verify Deployment acceptance and ReplicaSet rejection
+Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "nginx" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "nginx" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "nginx" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "nginx" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+deployment.apps/psa-demo created
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+psa-demo   0/1     0            0           1s
+pods "psa-demo-5c95b6cffd-znc9s" is forbidden: violates PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "nginx" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "nginx" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "nginx" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "nginx" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+deployment.apps "psa-demo" deleted
+Verify the real scorer can roll out under restricted admission
+deployment.apps/scorer restarted
+Waiting for deployment "scorer" rollout to finish: 0 out of 3 new replicas have been updated...
+Waiting for deployment "scorer" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "scorer" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "scorer" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "scorer" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "scorer" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "scorer" rollout to finish: 2 old replicas are pending termination...
+Waiting for deployment "scorer" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "scorer" rollout to finish: 1 old replicas are pending termination...
+deployment "scorer" successfully rolled out
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+scorer   3/3     3            3           21m
+PASS: Task 7 complete

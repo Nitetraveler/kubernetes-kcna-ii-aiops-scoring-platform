@@ -1,0 +1,2 @@
+Filesystem     1M-blocks   Used Available Use% Mounted on
+/dev/root         28691M 19759M     8916M  69% /

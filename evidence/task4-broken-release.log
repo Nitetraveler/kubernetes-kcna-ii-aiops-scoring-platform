@@ -1,0 +1,146 @@
+LAST SEEN   TYPE      REASON              OBJECT                         MESSAGE
+8m27s       Normal    Scheduled           pod/scorer-6c7c4f57b9-nd27h    Successfully assigned aiops/scorer-6c7c4f57b9-nd27h to aiops-worker
+8m27s       Normal    Scheduled           pod/scorer-6c7c4f57b9-b9lds    Successfully assigned aiops/scorer-6c7c4f57b9-b9lds to aiops-worker2
+8m27s       Normal    SuccessfulCreate    replicaset/scorer-6c7c4f57b9   Created pod: scorer-6c7c4f57b9-cwcgg
+8m27s       Normal    SuccessfulCreate    replicaset/scorer-6c7c4f57b9   Created pod: scorer-6c7c4f57b9-nd27h
+8m27s       Normal    ScalingReplicaSet   deployment/scorer              Scaled up replica set scorer-6c7c4f57b9 to 3
+8m27s       Normal    SuccessfulCreate    replicaset/scorer-6c7c4f57b9   Created pod: scorer-6c7c4f57b9-b9lds
+8m27s       Normal    Scheduled           pod/scorer-6c7c4f57b9-cwcgg    Successfully assigned aiops/scorer-6c7c4f57b9-cwcgg to aiops-worker2
+8m26s       Normal    Pulled              pod/scorer-6c7c4f57b9-nd27h    Container image "aiops/scorer:1.0.0" already present on machine
+8m25s       Normal    Created             pod/scorer-6c7c4f57b9-cwcgg    Created container scorer
+8m25s       Normal    Started             pod/scorer-6c7c4f57b9-cwcgg    Started container scorer
+8m25s       Normal    Pulled              pod/scorer-6c7c4f57b9-cwcgg    Container image "aiops/scorer:1.0.0" already present on machine
+8m25s       Normal    Created             pod/scorer-6c7c4f57b9-nd27h    Created container scorer
+8m25s       Normal    Started             pod/scorer-6c7c4f57b9-nd27h    Started container scorer
+8m25s       Normal    Started             pod/scorer-6c7c4f57b9-b9lds    Started container scorer
+8m25s       Normal    Created             pod/scorer-6c7c4f57b9-b9lds    Created container scorer
+8m25s       Normal    Pulled              pod/scorer-6c7c4f57b9-b9lds    Container image "aiops/scorer:1.0.0" already present on machine
+8m22s       Warning   Unhealthy           pod/scorer-6c7c4f57b9-cwcgg    Readiness probe failed: Get "http://192.168.29.2:8080/readyz": dial tcp 192.168.29.2:8080: connect: connection refused
+8m22s       Warning   Unhealthy           pod/scorer-6c7c4f57b9-nd27h    Readiness probe failed: Get "http://192.168.168.69:8080/readyz": dial tcp 192.168.168.69:8080: connect: connection refused
+8m22s       Warning   Unhealthy           pod/scorer-6c7c4f57b9-b9lds    Readiness probe failed: Get "http://192.168.29.1:8080/readyz": dial tcp 192.168.29.1:8080: connect: connection refused
+7m29s       Warning   Unhealthy           pod/scorer-6c7c4f57b9-nd27h    Readiness probe failed: HTTP probe failed with statuscode: 404
+7m45s       Warning   Unhealthy           pod/scorer-6c7c4f57b9-cwcgg    Readiness probe failed: HTTP probe failed with statuscode: 404
+8m          Warning   Unhealthy           pod/scorer-6c7c4f57b9-b9lds    Readiness probe failed: HTTP probe failed with statuscode: 404
+8m15s       Normal    SuccessfulCreate    replicaset/scorer-8674d889d5   Created pod: scorer-8674d889d5-sk9gs
+8m15s       Normal    ScalingReplicaSet   deployment/scorer              Scaled up replica set scorer-8674d889d5 to 1
+8m15s       Normal    Scheduled           pod/scorer-8674d889d5-sk9gs    Successfully assigned aiops/scorer-8674d889d5-sk9gs to aiops-worker2
+8m14s       Normal    Pulled              pod/scorer-8674d889d5-sk9gs    Container image "aiops/scorer:1.0.0" already present on machine
+8m14s       Normal    Created             pod/scorer-8674d889d5-sk9gs    Created container scorer
+8m14s       Normal    Started             pod/scorer-8674d889d5-sk9gs    Started container scorer
+8m10s       Warning   Unhealthy           pod/scorer-8674d889d5-sk9gs    Readiness probe failed: Get "http://192.168.29.3:8080/ready": dial tcp 192.168.29.3:8080: connect: connection refused
+8m5s        Warning   Unhealthy           pod/scorer-8674d889d5-sk9gs    Readiness probe failed: HTTP probe failed with statuscode: 503
+8m          Normal    Killing             pod/scorer-6c7c4f57b9-b9lds    Stopping container scorer
+8m          Normal    SuccessfulDelete    replicaset/scorer-6c7c4f57b9   Deleted pod: scorer-6c7c4f57b9-b9lds
+8m          Normal    SuccessfulCreate    replicaset/scorer-8674d889d5   Created pod: scorer-8674d889d5-8v4kz
+8m          Normal    Scheduled           pod/scorer-8674d889d5-8v4kz    Successfully assigned aiops/scorer-8674d889d5-8v4kz to aiops-worker
+8m          Normal    ScalingReplicaSet   deployment/scorer              Scaled down replica set scorer-6c7c4f57b9 to 2 from 3
+8m          Normal    ScalingReplicaSet   deployment/scorer              Scaled up replica set scorer-8674d889d5 to 2 from 1
+7m59s       Normal    Pulled              pod/scorer-8674d889d5-8v4kz    Container image "aiops/scorer:1.0.0" already present on machine
+7m59s       Normal    Created             pod/scorer-8674d889d5-8v4kz    Created container scorer
+7m59s       Normal    Started             pod/scorer-8674d889d5-8v4kz    Started container scorer
+7m55s       Warning   Unhealthy           pod/scorer-8674d889d5-8v4kz    Readiness probe failed: Get "http://192.168.168.70:8080/ready": dial tcp 192.168.168.70:8080: connect: connection refused
+7m50s       Warning   Unhealthy           pod/scorer-8674d889d5-8v4kz    Readiness probe failed: HTTP probe failed with statuscode: 503
+7m45s       Normal    SuccessfulDelete    replicaset/scorer-6c7c4f57b9   Deleted pod: scorer-6c7c4f57b9-cwcgg
+7m45s       Normal    ScalingReplicaSet   deployment/scorer              Scaled down replica set scorer-6c7c4f57b9 to 1 from 2
+7m45s       Normal    Killing             pod/scorer-6c7c4f57b9-cwcgg    Stopping container scorer
+7m44s       Normal    SuccessfulCreate    replicaset/scorer-8674d889d5   Created pod: scorer-8674d889d5-kqn97
+7m44s       Normal    ScalingReplicaSet   deployment/scorer              Scaled up replica set scorer-8674d889d5 to 3 from 2
+7m44s       Normal    Scheduled           pod/scorer-8674d889d5-kqn97    Successfully assigned aiops/scorer-8674d889d5-kqn97 to aiops-worker2
+7m43s       Normal    Pulled              pod/scorer-8674d889d5-kqn97    Container image "aiops/scorer:1.0.0" already present on machine
+7m43s       Normal    Created             pod/scorer-8674d889d5-kqn97    Created container scorer
+7m39s       Warning   Unhealthy           pod/scorer-8674d889d5-kqn97    Readiness probe failed: Get "http://192.168.29.4:8080/ready": dial tcp 192.168.29.4:8080: connect: connection refused
+7m43s       Normal    Started             pod/scorer-8674d889d5-kqn97    Started container scorer
+7m34s       Warning   Unhealthy           pod/scorer-8674d889d5-kqn97    Readiness probe failed: HTTP probe failed with statuscode: 503
+7m29s       Normal    ScalingReplicaSet   deployment/scorer              Scaled down replica set scorer-6c7c4f57b9 to 0 from 1
+7m29s       Normal    SuccessfulDelete    replicaset/scorer-6c7c4f57b9   Deleted pod: scorer-6c7c4f57b9-nd27h
+7m29s       Normal    Killing             pod/scorer-6c7c4f57b9-nd27h    Stopping container scorer
+6m17s       Normal    SuccessfulCreate    replicaset/scorer-79455c9dd4   Created pod: scorer-79455c9dd4-hsl7p
+6m17s       Normal    Scheduled           pod/scorer-79455c9dd4-hsl7p    Successfully assigned aiops/scorer-79455c9dd4-hsl7p to aiops-worker2
+6m17s       Normal    ScalingReplicaSet   deployment/scorer              Scaled up replica set scorer-79455c9dd4 to 1
+6m16s       Normal    Started             pod/scorer-79455c9dd4-hsl7p    Started container scorer
+6m16s       Normal    Pulled              pod/scorer-79455c9dd4-hsl7p    Container image "aiops/scorer:1.0.0" already present on machine
+6m16s       Normal    Created             pod/scorer-79455c9dd4-hsl7p    Created container scorer
+6m12s       Warning   Unhealthy           pod/scorer-79455c9dd4-hsl7p    Readiness probe failed: Get "http://192.168.29.6:8080/ready": dial tcp 192.168.29.6:8080: connect: connection refused
+6m7s        Warning   Unhealthy           pod/scorer-79455c9dd4-hsl7p    Readiness probe failed: HTTP probe failed with statuscode: 503
+6m2s        Normal    ScalingReplicaSet   deployment/scorer              Scaled down replica set scorer-8674d889d5 to 2 from 3
+6m1s        Normal    SuccessfulCreate    replicaset/scorer-79455c9dd4   Created pod: scorer-79455c9dd4-bslbw
+6m1s        Normal    SuccessfulDelete    replicaset/scorer-8674d889d5   Deleted pod: scorer-8674d889d5-kqn97
+6m1s        Normal    Scheduled           pod/scorer-79455c9dd4-bslbw    Successfully assigned aiops/scorer-79455c9dd4-bslbw to aiops-worker
+6m1s        Normal    Killing             pod/scorer-8674d889d5-kqn97    Stopping container scorer
+61s         Normal    ScalingReplicaSet   deployment/scorer              (combined from similar events): Scaled up replica set scorer-59f8c4566d to 1
+6m          Normal    Started             pod/scorer-79455c9dd4-bslbw    Started container scorer
+6m          Normal    Created             pod/scorer-79455c9dd4-bslbw    Created container scorer
+6m          Normal    Pulled              pod/scorer-79455c9dd4-bslbw    Container image "aiops/scorer:1.0.0" already present on machine
+5m56s       Warning   Unhealthy           pod/scorer-79455c9dd4-bslbw    Readiness probe failed: Get "http://192.168.168.71:8080/ready": dial tcp 192.168.168.71:8080: connect: connection refused
+5m51s       Warning   Unhealthy           pod/scorer-79455c9dd4-bslbw    Readiness probe failed: HTTP probe failed with statuscode: 503
+5m46s       Normal    SuccessfulCreate    replicaset/scorer-79455c9dd4   Created pod: scorer-79455c9dd4-k4xz2
+5m46s       Normal    Killing             pod/scorer-8674d889d5-sk9gs    Stopping container scorer
+5m46s       Normal    Scheduled           pod/scorer-79455c9dd4-k4xz2    Successfully assigned aiops/scorer-79455c9dd4-k4xz2 to aiops-worker2
+5m46s       Normal    SuccessfulDelete    replicaset/scorer-8674d889d5   Deleted pod: scorer-8674d889d5-sk9gs
+5m45s       Normal    Created             pod/scorer-79455c9dd4-k4xz2    Created container scorer
+5m45s       Normal    Pulled              pod/scorer-79455c9dd4-k4xz2    Container image "aiops/scorer:1.0.0" already present on machine
+5m45s       Normal    Started             pod/scorer-79455c9dd4-k4xz2    Started container scorer
+5m41s       Warning   Unhealthy           pod/scorer-79455c9dd4-k4xz2    Readiness probe failed: Get "http://192.168.29.7:8080/ready": dial tcp 192.168.29.7:8080: connect: connection refused
+5m36s       Warning   Unhealthy           pod/scorer-79455c9dd4-k4xz2    Readiness probe failed: HTTP probe failed with statuscode: 503
+5m31s       Normal    Killing             pod/scorer-8674d889d5-8v4kz    Stopping container scorer
+5m31s       Normal    SuccessfulDelete    replicaset/scorer-8674d889d5   Deleted pod: scorer-8674d889d5-8v4kz
+5m30s       Normal    SuccessfulCreate    job/placement-test             Created pod: placement-test-t5kzk
+5m30s       Warning   FailedScheduling    pod/placement-test-t5kzk       0/3 nodes are available: 1 node(s) didn't match Pod's node affinity/selector, 1 node(s) had untolerated taint {dedicated: batch}, 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+3m26s       Normal    SuccessfulCreate    job/model-retrain              Created pod: model-retrain-mjdvx
+3m26s       Normal    SuccessfulCreate    job/model-retrain              Created pod: model-retrain-xnxvv
+3m26s       Normal    Scheduled           pod/model-retrain-mjdvx        Successfully assigned aiops/model-retrain-mjdvx to aiops-worker2
+3m26s       Warning   FailedScheduling    pod/placement-test-t5kzk       skip schedule deleting pod: aiops/placement-test-t5kzk
+3m26s       Normal    Scheduled           pod/model-retrain-xnxvv        Successfully assigned aiops/model-retrain-xnxvv to aiops-worker2
+3m25s       Normal    Pulled              pod/model-retrain-xnxvv        Container image "aiops/scorer:1.0.0" already present on machine
+3m25s       Normal    Started             pod/model-retrain-xnxvv        Started container retrain
+3m25s       Normal    Created             pod/model-retrain-xnxvv        Created container retrain
+3m25s       Normal    Pulled              pod/model-retrain-mjdvx        Container image "aiops/scorer:1.0.0" already present on machine
+3m25s       Normal    Created             pod/model-retrain-mjdvx        Created container retrain
+3m25s       Normal    Started             pod/model-retrain-mjdvx        Started container retrain
+3m13s       Normal    SuccessfulCreate    job/model-retrain              Created pod: model-retrain-qwspt
+3m13s       Normal    Scheduled           pod/model-retrain-qwspt        Successfully assigned aiops/model-retrain-qwspt to aiops-worker2
+3m12s       Normal    Pulled              pod/model-retrain-qwspt        Container image "aiops/scorer:1.0.0" already present on machine
+3m12s       Normal    Created             pod/model-retrain-qwspt        Created container retrain
+3m11s       Normal    Started             pod/model-retrain-qwspt        Started container retrain
+3m          Normal    Completed           job/model-retrain              Job completed
+2m59s       Normal    Scheduled           pod/drift-check-manual-5sr7l   Successfully assigned aiops/drift-check-manual-5sr7l to aiops-worker
+2m54s       Warning   UnexpectedJob       cronjob/drift-check            Saw a job that the controller did not create or forgot: drift-check-manual
+2m59s       Normal    SuccessfulCreate    job/drift-check-manual         Created pod: drift-check-manual-5sr7l
+2m58s       Warning   FailedMount         pod/drift-check-manual-5sr7l   MountVolume.SetUp failed for volume "kube-api-access-wphxp" : failed to sync configmap cache: timed out waiting for the condition
+2m57s       Normal    Created             pod/drift-check-manual-5sr7l   Created container drift
+2m57s       Normal    Pulled              pod/drift-check-manual-5sr7l   Container image "aiops/scorer:1.0.0" already present on machine
+2m56s       Normal    Started             pod/drift-check-manual-5sr7l   Started container drift
+2m54s       Normal    Completed           job/drift-check-manual         Job completed
+106s        Normal    Pulled              pod/scorer-64d5c447c7-8l4mm    Container image "aiops/scorer:1.1.0" already present on machine
+106s        Normal    SuccessfulCreate    replicaset/scorer-64d5c447c7   Created pod: scorer-64d5c447c7-8l4mm
+106s        Normal    Created             pod/scorer-64d5c447c7-8l4mm    Created container scorer
+106s        Normal    Scheduled           pod/scorer-64d5c447c7-8l4mm    Successfully assigned aiops/scorer-64d5c447c7-8l4mm to aiops-worker2
+105s        Normal    Started             pod/scorer-64d5c447c7-8l4mm    Started container scorer
+103s        Warning   Unhealthy           pod/scorer-64d5c447c7-8l4mm    Readiness probe failed: Get "http://192.168.29.11:8080/ready": dial tcp 192.168.29.11:8080: connect: connection refused
+101s        Warning   Unhealthy           pod/scorer-64d5c447c7-8l4mm    Readiness probe failed: HTTP probe failed with statuscode: 503
+96s         Normal    Scheduled           pod/scorer-64d5c447c7-2bj26    Successfully assigned aiops/scorer-64d5c447c7-2bj26 to aiops-worker
+96s         Normal    Killing             pod/scorer-79455c9dd4-hsl7p    Stopping container scorer
+96s         Normal    SuccessfulDelete    replicaset/scorer-79455c9dd4   Deleted pod: scorer-79455c9dd4-hsl7p
+96s         Normal    SuccessfulCreate    replicaset/scorer-64d5c447c7   Created pod: scorer-64d5c447c7-2bj26
+95s         Normal    Started             pod/scorer-64d5c447c7-2bj26    Started container scorer
+91s         Warning   Unhealthy           pod/scorer-64d5c447c7-2bj26    Readiness probe failed: Get "http://192.168.168.73:8080/ready": dial tcp 192.168.168.73:8080: connect: connection refused
+95s         Normal    Pulled              pod/scorer-64d5c447c7-2bj26    Container image "aiops/scorer:1.1.0" already present on machine
+95s         Normal    Created             pod/scorer-64d5c447c7-2bj26    Created container scorer
+86s         Normal    SuccessfulDelete    replicaset/scorer-79455c9dd4   Deleted pod: scorer-79455c9dd4-bslbw
+86s         Normal    Killing             pod/scorer-79455c9dd4-bslbw    Stopping container scorer
+86s         Normal    SuccessfulCreate    replicaset/scorer-64d5c447c7   Created pod: scorer-64d5c447c7-hxw84
+86s         Normal    Scheduled           pod/scorer-64d5c447c7-hxw84    Successfully assigned aiops/scorer-64d5c447c7-hxw84 to aiops-worker2
+85s         Normal    Pulled              pod/scorer-64d5c447c7-hxw84    Container image "aiops/scorer:1.1.0" already present on machine
+85s         Normal    Started             pod/scorer-64d5c447c7-hxw84    Started container scorer
+85s         Normal    Created             pod/scorer-64d5c447c7-hxw84    Created container scorer
+81s         Warning   Unhealthy           pod/scorer-64d5c447c7-hxw84    Readiness probe failed: Get "http://192.168.29.12:8080/ready": dial tcp 192.168.29.12:8080: connect: connection refused
+76s         Warning   Unhealthy           pod/scorer-64d5c447c7-hxw84    Readiness probe failed: HTTP probe failed with statuscode: 503
+71s         Normal    SuccessfulDelete    replicaset/scorer-79455c9dd4   Deleted pod: scorer-79455c9dd4-k4xz2
+71s         Normal    Killing             pod/scorer-79455c9dd4-k4xz2    Stopping container scorer
+60s         Normal    SuccessfulCreate    replicaset/scorer-59f8c4566d   Created pod: scorer-59f8c4566d-qvf2s
+60s         Normal    Scheduled           pod/scorer-59f8c4566d-qvf2s    Successfully assigned aiops/scorer-59f8c4566d-qvf2s to aiops-worker2
+19s         Normal    Pulling             pod/scorer-59f8c4566d-qvf2s    Pulling image "aiops/scorer:9.9.9"
+19s         Warning   Failed              pod/scorer-59f8c4566d-qvf2s    Failed to pull image "aiops/scorer:9.9.9": failed to pull and unpack image "docker.io/aiops/scorer:9.9.9": failed to resolve reference "docker.io/aiops/scorer:9.9.9": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+19s         Warning   Failed              pod/scorer-59f8c4566d-qvf2s    Error: ErrImagePull
+5s          Normal    BackOff             pod/scorer-59f8c4566d-qvf2s    Back-off pulling image "aiops/scorer:9.9.9"
+5s          Warning   Failed              pod/scorer-59f8c4566d-qvf2s    Error: ImagePullBackOff

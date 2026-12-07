@@ -1,0 +1,13 @@
+NAME     CLASS   HOSTS                ADDRESS   PORTS   AGE
+scorer   nginx   scorer.aiops.local             80      0s
+{
+  "service": "anomaly-scorer",
+  "version": "1.1.0",
+  "model": "zscore",
+  "pod": "scorer-789559d659-r4qrm",
+  "node": "aiops-worker2",
+  "redis_configured": true,
+  "uptime_s": 157.8
+}
+Unknown host: HTTP 404
+PASS: Task 6.1–6.2 complete

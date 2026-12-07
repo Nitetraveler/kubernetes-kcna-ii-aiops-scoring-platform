@@ -1,0 +1,11 @@
+NAME                  CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+aiops-control-plane   159m         7%     845Mi           22%       
+aiops-worker          89m          4%     384Mi           10%       
+aiops-worker2         71m          3%     336Mi           8%        
+NAME                      CPU(cores)   MEMORY(bytes)   
+redis-0                   7m           3Mi             
+scorer-7d4657b894-29v28   1m           27Mi            
+scorer-7d4657b894-4bmbz   1m           24Mi            
+scorer-7d4657b894-6fhs5   1m           23Mi            
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+scorer   Deployment/scorer   cpu: 2%/60%   3         6         3          16s

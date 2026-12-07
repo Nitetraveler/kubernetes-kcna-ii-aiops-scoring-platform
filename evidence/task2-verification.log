@@ -1,0 +1,30 @@
+Ready replicas: 3 | Ready endpoints: 3
+Name:                   aiops-quota
+Namespace:              aiops
+Resource                Used   Hard
+--------                ----   ----
+limits.cpu              750m   4
+limits.memory           384Mi  4Gi
+persistentvolumeclaims  0      4
+pods                    3      20
+requests.cpu            150m   2
+requests.memory         192Mi  2Gi
+requests.storage        0      5Gi
+{
+  "service": "anomaly-scorer",
+  "version": "1.0.0",
+  "model": "zscore",
+  "pod": "scorer-8674d889d5-sk9gs",
+  "node": "aiops-worker2",
+  "redis_configured": false,
+  "uptime_s": 44.1
+}
+{
+  "value": 1.5,
+  "threshold": 3.0,
+  "anomaly": false,
+  "model": "zscore",
+  "pod": "scorer-8674d889d5-8v4kz",
+  "scored_total": null
+}
+PASS: Task 2 complete

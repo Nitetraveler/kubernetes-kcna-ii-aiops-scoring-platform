@@ -1,0 +1,5 @@
+{"value":1.0,"anomaly":false,"pod":"scorer-789559d659-64xpm","scored_total":1}
+{"value":4.5,"anomaly":true,"pod":"scorer-789559d659-64xpm","scored_total":2}
+{"value":-3.2,"anomaly":true,"pod":"scorer-789559d659-btr4z","scored_total":3}
+{"value":0.7,"anomaly":false,"pod":"scorer-789559d659-64xpm","scored_total":4}
+{"value":8.0,"anomaly":true,"pod":"scorer-789559d659-btr4z","scored_total":5}

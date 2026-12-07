@@ -1,0 +1,4 @@
+redis-0                   7m    2Mi    
+scorer-7d4657b894-29v28   1m    23Mi   
+scorer-7d4657b894-9xb4w   1m    23Mi   
+scorer-7d4657b894-sxqsq   1m    23Mi   

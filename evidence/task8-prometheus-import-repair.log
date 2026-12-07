@@ -1,0 +1,35 @@
+========== REPAIR PROMETHEUS IMAGE IMPORT ==========
+========== VERIFY IMAGE ARCHITECTURE ==========
+linux/amd64
+========== EXPORT IMAGE ==========
+-rw------- 1 ubuntu docker 102M Dec  7 19:36 /tmp/prometheus-amd64.nf4pHk.tar
+========== IMPORT INTO ALL THREE NODES ==========
+Importing into aiops-control-plane
+unpacking docker.io/prom/prometheus:v2.53.0 (sha256:b8e8cec4bfdfda676f4334f4f2aab9d8758f51d76ac41fc35224f6ae79b79f54)...done
+docker.io/prom/prometheus                       v2.53.0              b74abbcc4eacb       107MB
+PASS: aiops-control-plane
+Importing into aiops-worker
+unpacking docker.io/prom/prometheus:v2.53.0 (sha256:b8e8cec4bfdfda676f4334f4f2aab9d8758f51d76ac41fc35224f6ae79b79f54)...done
+docker.io/prom/prometheus                            v2.53.0              b74abbcc4eacb       107MB
+PASS: aiops-worker
+Importing into aiops-worker2
+unpacking docker.io/prom/prometheus:v2.53.0 (sha256:b8e8cec4bfdfda676f4334f4f2aab9d8758f51d76ac41fc35224f6ae79b79f54)...done
+docker.io/prom/prometheus                       v2.53.0              b74abbcc4eacb       107MB
+PASS: aiops-worker2
+========== VERIFY ALL CLUSTER NODES ==========
+NAME                  STATUS   ROLES           AGE   VERSION
+aiops-control-plane   Ready    control-plane   43m   v1.30.0
+aiops-worker          Ready    <none>          43m   v1.30.0
+aiops-worker2         Ready    <none>          43m   v1.30.0
+========== VERIFY EXISTING APPLICATION ==========
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+scorer   3/3     3            3           32m
+NAME    READY   AGE
+redis   1/1     19m
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+scorer   Deployment/scorer   cpu: 2%/60%   3         6         3          8m53s
+==============================================
+ PROMETHEUS IMAGE IMPORT REPAIRED
+ ALL THREE NODES VERIFIED
+ EXISTING WORKLOADS PRESERVED
+==============================================

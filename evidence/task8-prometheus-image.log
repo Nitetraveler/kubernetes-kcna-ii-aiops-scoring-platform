@@ -1,0 +1,47 @@
+========== PROMETHEUS IMAGE ==========
+v2.53.0: Pulling from prom/prometheus
+fbd390d3bd00: Pulling fs layer
+8682f304eb80: Pulling fs layer
+473fdc983780: Pulling fs layer
+7fb53fd2ae10: Pulling fs layer
+9fa9226be034: Pulling fs layer
+1617e25568b2: Pulling fs layer
+3ecda1bfd07b: Pulling fs layer
+ac9f4de4b762: Pulling fs layer
+ea63b2e6315f: Pulling fs layer
+5fbafe078afc: Pulling fs layer
+9b1ac15ef728: Pulling fs layer
+592798bd3683: Pulling fs layer
+8682f304eb80: Download complete
+473fdc983780: Download complete
+fbd390d3bd00: Download complete
+9fa9226be034: Download complete
+1617e25568b2: Download complete
+ea63b2e6315f: Download complete
+5fbafe078afc: Download complete
+7fb53fd2ae10: Download complete
+9b1ac15ef728: Download complete
+592798bd3683: Download complete
+9fa9226be034: Pull complete
+1617e25568b2: Pull complete
+3ecda1bfd07b: Download complete
+ac9f4de4b762: Download complete
+3ecda1bfd07b: Pull complete
+ac9f4de4b762: Pull complete
+ea63b2e6315f: Pull complete
+fbd390d3bd00: Pull complete
+9b1ac15ef728: Pull complete
+8682f304eb80: Pull complete
+5fbafe078afc: Pull complete
+7fb53fd2ae10: Pull complete
+592798bd3683: Pull complete
+473fdc983780: Pull complete
+Digest: sha256:075b1ba2c4ebb04bc3a6ab86c06ec8d8099f8fda1c96ef6d104d9bb1def1d8bc
+Status: Downloaded newer image for prom/prometheus:v2.53.0
+docker.io/prom/prometheus:v2.53.0
+Image: "prom/prometheus:v2.53.0" with ID "sha256:075b1ba2c4ebb04bc3a6ab86c06ec8d8099f8fda1c96ef6d104d9bb1def1d8bc" not yet present on node "aiops-control-plane", loading...
+Image: "prom/prometheus:v2.53.0" with ID "sha256:075b1ba2c4ebb04bc3a6ab86c06ec8d8099f8fda1c96ef6d104d9bb1def1d8bc" not yet present on node "aiops-worker", loading...
+Image: "prom/prometheus:v2.53.0" with ID "sha256:075b1ba2c4ebb04bc3a6ab86c06ec8d8099f8fda1c96ef6d104d9bb1def1d8bc" not yet present on node "aiops-worker2", loading...
+ERROR: failed to load image: command "docker exec --privileged -i aiops-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:d312bc9830421eb57179917f4c6290f31b0c75990d8e2f3beab3febbcb4b24ad: not found

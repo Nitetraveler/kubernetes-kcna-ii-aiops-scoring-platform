@@ -1,0 +1,15 @@
+node/aiops-worker cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/calico-node-q2llk, kube-system/kube-proxy-ndpvj
+evicting pod local-path-storage/local-path-provisioner-988d74bc-ljmfj
+evicting pod kube-system/calico-kube-controllers-ddf655445-pq2l2
+evicting pod aiops/drift-check-manual-5sr7l
+evicting pod aiops/scorer-64d5c447c7-2bj26
+evicting pod kube-system/coredns-7db6d8ff4d-kh7xh
+evicting pod kube-system/coredns-7db6d8ff4d-lfwpq
+pod/drift-check-manual-5sr7l evicted
+pod/scorer-64d5c447c7-2bj26 evicted
+pod/calico-kube-controllers-ddf655445-pq2l2 evicted
+pod/coredns-7db6d8ff4d-lfwpq evicted
+pod/coredns-7db6d8ff4d-kh7xh evicted
+pod/local-path-provisioner-988d74bc-ljmfj evicted
+node/aiops-worker drained

@@ -1,0 +1,105 @@
+========== TASK 8.5: ALERT VALIDATION ==========
+========== VERIFY BASELINE TARGETS ==========
+{
+  "job": "prometheus",
+  "pod": null,
+  "health": "up"
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-9xb4w",
+  "health": "up"
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-sxqsq",
+  "health": "up"
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-29v28",
+  "health": "up"
+}
+========== VERIFY BASELINE ALERT STATE ==========
+[]
+========== INJECT MONITORING FAULT ==========
+networkpolicy.networking.k8s.io "allow-scorer-from-prometheus" deleted
+Scraping permission temporarily removed
+========== WAIT FOR SCORERDOWN ALERT ==========
+19:38:13 Firing ScorerDown alerts: 0
+19:38:18 Firing ScorerDown alerts: 0
+19:38:24 Firing ScorerDown alerts: 0
+19:38:29 Firing ScorerDown alerts: 0
+19:38:34 Firing ScorerDown alerts: 0
+19:38:39 Firing ScorerDown alerts: 0
+19:38:44 Firing ScorerDown alerts: 0
+19:38:49 Firing ScorerDown alerts: 0
+19:38:54 Firing ScorerDown alerts: 0
+19:38:59 Firing ScorerDown alerts: 0
+19:39:04 Firing ScorerDown alerts: 1
+19:39:09 Firing ScorerDown alerts: 3
+{
+  "alert": "ScorerDown",
+  "pod": "scorer-7d4657b894-sxqsq",
+  "severity": "critical",
+  "state": "firing",
+  "activeAt": "2026-12-07T19:38:39.916528025Z"
+}
+{
+  "alert": "ScorerDown",
+  "pod": "scorer-7d4657b894-29v28",
+  "severity": "critical",
+  "state": "firing",
+  "activeAt": "2026-12-07T19:38:29.916528025Z"
+}
+{
+  "alert": "ScorerDown",
+  "pod": "scorer-7d4657b894-9xb4w",
+  "severity": "critical",
+  "state": "firing",
+  "activeAt": "2026-12-07T19:38:39.916528025Z"
+}
+PASS: ScorerDown alert firing
+========== VERIFY APPLICATION NOT INTERRUPTED ==========
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+scorer   3/3     3            3           35m
+PASS: Scorer remains operational
+========== RESTORE SCRAPING PERMISSION ==========
+networkpolicy.networking.k8s.io/allow-scorer-from-prometheus created
+========== WAIT FOR ALERT RECOVERY ==========
+19:39:10 Active alerts=3 Healthy targets=0
+19:39:15 Active alerts=3 Healthy targets=3
+19:39:21 Active alerts=0 Healthy targets=3
+PASS: Alerts automatically resolved
+========== VERIFY FINAL SECURITY ==========
+NAME                           POD-SELECTOR   AGE
+allow-redis-from-scorer        app=redis      17m
+allow-scorer-from-ingress      app=scorer     17m
+allow-scorer-from-probes       app=scorer     17m
+allow-scorer-from-prometheus   app=scorer     11s
+default-deny-ingress           <none>         17m
+NAME         STATUS   AGE    LABELS
+aiops        Active   35m    kubernetes.io/metadata.name=aiops,pod-security.kubernetes.io/audit=restricted,pod-security.kubernetes.io/enforce-version=latest,pod-security.kubernetes.io/enforce=restricted,pod-security.kubernetes.io/warn=restricted,team=aiops
+monitoring   Active   2m2s   kubernetes.io/metadata.name=monitoring,pod-security.kubernetes.io/enforce=restricted
+========== VERIFY FINAL WORKLOADS ==========
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/scorer   3/3     3            3           35m
+
+NAME                     READY   AGE
+statefulset.apps/redis   1/1     22m
+
+NAME                                         REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/scorer   Deployment/scorer   cpu: 2%/60%   3         6         3          11m
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/prometheus   1/1     1            1           2m2s
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/prometheus-665dbcf69b-bst97   1/1     Running   0          2m2s
+==============================================
+ TASK 8 ALERT VALIDATION COMPLETED
+ LIVE ALERT FIRING VERIFIED
+ AUTOMATIC ALERT RECOVERY VERIFIED
+ NETWORK SECURITY RESTORED
+ APPLICATION AVAILABILITY PRESERVED
+==============================================
+networkpolicy.networking.k8s.io/allow-scorer-from-prometheus unchanged

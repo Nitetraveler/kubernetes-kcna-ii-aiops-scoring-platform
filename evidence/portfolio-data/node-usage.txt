@@ -1,0 +1,3 @@
+aiops-control-plane   159m   7%    826Mi   21%   
+aiops-worker          95m    4%    447Mi   11%   
+aiops-worker2         72m    3%    345Mi   9%    

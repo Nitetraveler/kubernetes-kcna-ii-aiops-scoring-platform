@@ -1,0 +1,27 @@
+==============================================
+ PROFESSIONAL DOCUMENTATION GENERATION
+ Author: Tariq Hussain
+==============================================
+========== GENERATE PORTFOLIO GALLERY ==========
+========== VERIFY DOCUMENTATION ==========
+-rw-rw-r-- 1 ubuntu docker 5.5K Dec  7 19:49 README.md
+
+challenge/:
+total 4.0K
+-rw-rw-r-- 1 ubuntu docker 260 Dec  7 19:49 README.md
+
+docs/:
+total 24K
+-rw-rw-r-- 1 ubuntu docker 1.1K Dec  7 19:49 ARCHITECTURE.md
+-rw-rw-r-- 1 ubuntu docker  857 Dec  7 19:49 PORTFOLIO.md
+-rw-rw-r-- 1 ubuntu docker 1.6K Dec  7 19:49 REPRODUCTION.md
+-rw-rw-r-- 1 ubuntu docker  725 Dec  7 19:49 SECURITY.md
+-rw-rw-r-- 1 ubuntu docker 1.3K Dec  7 19:49 TROUBLESHOOTING.md
+-rw-rw-r-- 1 ubuntu docker  491 Dec  7 19:49 VALIDATION.md
+PASS: All 30 graphics preserved
+==============================================
+ PROFESSIONAL README COMPLETED
+ TECHNICAL DOCUMENTATION COMPLETED
+ PORTFOLIO GALLERY COMPLETED
+ AUTHOR ATTRIBUTION VERIFIED
+==============================================

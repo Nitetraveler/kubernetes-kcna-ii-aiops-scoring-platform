@@ -1,0 +1,113 @@
+========== TASK 8.4: PROMETHEUS ==========
+========== APPLY MONITORING MANIFEST ==========
+namespace/monitoring created
+serviceaccount/prometheus created
+role.rbac.authorization.k8s.io/prometheus-discovery created
+rolebinding.rbac.authorization.k8s.io/prometheus-discovery created
+configmap/prometheus-config created
+networkpolicy.networking.k8s.io/allow-scorer-from-prometheus created
+deployment.apps/prometheus created
+service/prometheus created
+========== VERIFY PROMETHEUS ROLLOUT ==========
+Waiting for deployment "prometheus" rollout to finish: 0 of 1 updated replicas are available...
+deployment "prometheus" successfully rolled out
+========== VALIDATE CONFIGURATION ==========
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 3 rules found
+
+========== VALIDATE ALERT RULES ==========
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 3 rules found
+
+========== VERIFY DISCOVERY RBAC ==========
+yes
+no
+PASS: Least-privilege discovery access
+========== VERIFY PROMETHEUS TARGETS ==========
+Healthy scorer targets: 2
+Healthy scorer targets: 3
+{
+  "job": "prometheus",
+  "pod": null,
+  "health": "up",
+  "scrapeUrl": "http://localhost:9090/metrics",
+  "lastError": ""
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-9xb4w",
+  "health": "up",
+  "scrapeUrl": "http://192.168.29.21:8080/metrics",
+  "lastError": ""
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-sxqsq",
+  "health": "up",
+  "scrapeUrl": "http://192.168.29.22:8080/metrics",
+  "lastError": ""
+}
+{
+  "job": "scorer",
+  "pod": "scorer-7d4657b894-29v28",
+  "health": "up",
+  "scrapeUrl": "http://192.168.168.86:8080/metrics",
+  "lastError": ""
+}
+PASS: All required scorer targets healthy
+========== VERIFY PROMQL ==========
+Query: up
+[{"metric":{"__name__":"up","instance":"192.168.168.86:8080","job":"scorer","namespace":"aiops","pod":"scorer-7d4657b894-29v28"},"value":[1796672256.684,"1"]},{"metric":{"__name__":"up","instance":"localhost:9090","job":"prometheus"},"value":[1796672256.684,"1"]},{"metric":{"__name__":"up","instance":"192.168.29.21:8080","job":"scorer","namespace":"aiops","pod":"scorer-7d4657b894-9xb4w"},"value":[1796672256.684,"1"]},{"metric":{"__name__":"up","instance":"192.168.29.22:8080","job":"scorer","namespace":"aiops","pod":"scorer-7d4657b894-sxqsq"},"value":[1796672256.684,"1"]}]
+Query: scorer_build_info
+[{"metric":{"__name__":"scorer_build_info","instance":"192.168.168.86:8080","job":"scorer","model":"zscore","namespace":"aiops","pod":"scorer-7d4657b894-29v28","version":"1.1.0"},"value":[1796672256.911,"1"]},{"metric":{"__name__":"scorer_build_info","instance":"192.168.29.21:8080","job":"scorer","model":"zscore","namespace":"aiops","pod":"scorer-7d4657b894-9xb4w","version":"1.1.0"},"value":[1796672256.911,"1"]},{"metric":{"__name__":"scorer_build_info","instance":"192.168.29.22:8080","job":"scorer","model":"zscore","namespace":"aiops","pod":"scorer-7d4657b894-sxqsq","version":"1.1.0"},"value":[1796672256.911,"1"]}]
+Query: scorer_requests_total
+[{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.168.86:8080","job":"scorer","namespace":"aiops","path":"/healthz","pod":"scorer-7d4657b894-29v28"},"value":[1796672257.060,"76"]},{"metric":{"__name__":"scorer_requests_total","code":"503","instance":"192.168.168.86:8080","job":"scorer","namespace":"aiops","path":"/ready","pod":"scorer-7d4657b894-29v28"},"value":[1796672257.060,"1"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.168.86:8080","job":"scorer","namespace":"aiops","path":"/ready","pod":"scorer-7d4657b894-29v28"},"value":[1796672257.060,"150"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.168.86:8080","job":"scorer","namespace":"aiops","path":"/burn","pod":"scorer-7d4657b894-29v28"},"value":[1796672257.060,"1078"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.29.21:8080","job":"scorer","namespace":"aiops","path":"/healthz","pod":"scorer-7d4657b894-9xb4w"},"value":[1796672257.060,"55"]},{"metric":{"__name__":"scorer_requests_total","code":"503","instance":"192.168.29.21:8080","job":"scorer","namespace":"aiops","path":"/ready","pod":"scorer-7d4657b894-9xb4w"},"value":[1796672257.060,"1"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.29.21:8080","job":"scorer","namespace":"aiops","path":"/ready","pod":"scorer-7d4657b894-9xb4w"},"value":[1796672257.060,"108"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.29.21:8080","job":"scorer","namespace":"aiops","path":"/burn","pod":"scorer-7d4657b894-9xb4w"},"value":[1796672257.060,"831"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.29.22:8080","job":"scorer","namespace":"aiops","path":"/healthz","pod":"scorer-7d4657b894-sxqsq"},"value":[1796672257.060,"55"]},{"metric":{"__name__":"scorer_requests_total","code":"503","instance":"192.168.29.22:8080","job":"scorer","namespace":"aiops","path":"/ready","pod":"scorer-7d4657b894-sxqsq"},"value":[1796672257.060,"1"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.29.22:8080","job":"scorer","namespace":"aiops","path":"/ready","pod":"scorer-7d4657b894-sxqsq"},"value":[1796672257.060,"108"]},{"metric":{"__name__":"scorer_requests_total","code":"200","instance":"192.168.29.22:8080","job":"scorer","namespace":"aiops","path":"/burn","pod":"scorer-7d4657b894-sxqsq"},"value":[1796672257.060,"809"]}]
+Query: scorer_anomalies_total
+[{"metric":{"__name__":"scorer_anomalies_total","instance":"192.168.168.86:8080","job":"scorer","namespace":"aiops","pod":"scorer-7d4657b894-29v28"},"value":[1796672257.202,"0"]},{"metric":{"__name__":"scorer_anomalies_total","instance":"192.168.29.21:8080","job":"scorer","namespace":"aiops","pod":"scorer-7d4657b894-9xb4w"},"value":[1796672257.202,"0"]},{"metric":{"__name__":"scorer_anomalies_total","instance":"192.168.29.22:8080","job":"scorer","namespace":"aiops","pod":"scorer-7d4657b894-sxqsq"},"value":[1796672257.202,"0"]}]
+========== VERIFY ALERT GROUPS ==========
+{
+  "name": "aiops-alerts",
+  "rules": [
+    {
+      "name": "ScorerDown",
+      "state": "inactive",
+      "health": "ok"
+    },
+    {
+      "name": "ScorerHighErrorRate",
+      "state": "inactive",
+      "health": "ok"
+    },
+    {
+      "name": "ScorerAnomalySpike",
+      "state": "inactive",
+      "health": "ok"
+    }
+  ]
+}
+========== FINAL RESOURCE CHECK ==========
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/prometheus-665dbcf69b-bst97   1/1     Running   0          18s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/prometheus   ClusterIP   10.96.209.119   <none>        9090/TCP   18s
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+scorer   3/3     3            3           33m
+NAME                  CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%   
+aiops-control-plane   187m         9%     836Mi           21%       
+aiops-worker          191m         9%     522Mi           13%       
+aiops-worker2         81m          4%     409Mi           10%       
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.5Gi       141Mi        34Mi       1.4Gi       1.2Gi
+Swap:          2.0Gi       288Mi       1.7Gi
+==============================================
+ PROMETHEUS DEPLOYMENT COMPLETED
+ KUBERNETES DISCOVERY OPERATIONAL
+ SCORER METRICS VERIFIED
+ ALERT RULES LOADED
+ LEAST-PRIVILEGE RBAC VERIFIED
+==============================================

@@ -1,0 +1,39 @@
+NAME                        POD-SELECTOR   AGE
+allow-redis-from-scorer     app=redis      81s
+allow-scorer-from-ingress   app=scorer     81s
+allow-scorer-from-probes    app=scorer     81s
+default-deny-ingress        <none>         81s
+Check 1 — Unlabelled toolbox must time out
+curl: (28) Connection timed out after 3002 milliseconds
+command terminated with exit code 28
+PASS: Unlabelled toolbox timed out
+Check 2 — Ingress reaches the scorer and the scorer increments Redis
+{
+  "value": 3.3,
+  "threshold": 3.0,
+  "anomaly": true,
+  "model": "zscore",
+  "pod": "scorer-789559d659-64xpm",
+  "scored_total": 7
+}
+Check 3 — Labelled toolbox must reach the scorer
+deployment.apps/toolbox patched
+Waiting for deployment "toolbox" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "toolbox" rollout to finish: 1 old replicas are pending termination...
+deployment "toolbox" successfully rolled out
+{
+  "service": "anomaly-scorer",
+  "version": "1.1.0",
+  "model": "zscore",
+  "pod": "scorer-789559d659-64xpm",
+  "node": "aiops-worker",
+  "redis_configured": true,
+  "uptime_s": 354.7
+}
+Check 4 — A separate client in aiops-test must time out connecting to Redis
+If you don't see a command prompt, try pressing enter.
+Terminated
+Direct Redis connection exit: 143
+pod "redis-test-1796671406" deleted
+true
+PASS: Task 6 complete — four policies verified, allowed and denied flows confirmed

@@ -1,0 +1,6 @@
+[pod/model-retrain-qwspt/retrain] retrain shard on model-retrain-qwspt node aiops-worker2
+[pod/model-retrain-qwspt/retrain] shard done, loss 0.0997
+[pod/model-retrain-xnxvv/retrain] retrain shard on model-retrain-xnxvv node aiops-worker2
+[pod/model-retrain-xnxvv/retrain] shard done, loss 0.1915
+[pod/model-retrain-mjdvx/retrain] retrain shard on model-retrain-mjdvx node aiops-worker2
+[pod/model-retrain-mjdvx/retrain] shard done, loss 0.1296

@@ -1,0 +1,7 @@
+POD                   NODE            PHASE
+model-retrain-mjdvx   aiops-worker2   Succeeded
+model-retrain-qwspt   aiops-worker2   Succeeded
+model-retrain-xnxvv   aiops-worker2   Succeeded
+NAME          SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+drift-check   */2 * * * *   <none>     True      0        <none>          6s
+PASS: Task 3 complete

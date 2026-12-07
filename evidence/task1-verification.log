@@ -1,0 +1,23 @@
+NAME                  STATUS   ROLES           AGE     VERSION   ZONE
+aiops-control-plane   Ready    control-plane   3m19s   v1.30.0   
+aiops-worker          Ready    <none>          2m57s   v1.30.0   zone-a
+aiops-worker2         Ready    <none>          2m56s   v1.30.0   zone-b
+PASS: Both scorer images available on aiops-control-plane
+PASS: Both scorer images available on aiops-worker
+PASS: Both scorer images available on aiops-worker2
+NAMESPACE            NAME                                          READY   STATUS    RESTARTS   AGE
+kube-system          calico-kube-controllers-ddf655445-pq2l2       1/1     Running   0          72s
+kube-system          calico-node-d629q                             1/1     Running   0          72s
+kube-system          calico-node-h5x29                             1/1     Running   0          72s
+kube-system          calico-node-q2llk                             1/1     Running   0          72s
+kube-system          coredns-7db6d8ff4d-kh7xh                      1/1     Running   0          3m3s
+kube-system          coredns-7db6d8ff4d-lfwpq                      1/1     Running   0          3m3s
+kube-system          etcd-aiops-control-plane                      1/1     Running   0          3m20s
+kube-system          kube-apiserver-aiops-control-plane            1/1     Running   0          3m17s
+kube-system          kube-controller-manager-aiops-control-plane   1/1     Running   0          3m18s
+kube-system          kube-proxy-ndpvj                              1/1     Running   0          2m59s
+kube-system          kube-proxy-nhwd7                              1/1     Running   0          2m58s
+kube-system          kube-proxy-x5krj                              1/1     Running   0          3m3s
+kube-system          kube-scheduler-aiops-control-plane            1/1     Running   0          3m17s
+local-path-storage   local-path-provisioner-988d74bc-ljmfj         1/1     Running   0          3m3s
+PASS: Task 1 complete

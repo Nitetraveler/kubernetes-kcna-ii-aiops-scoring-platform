@@ -1,0 +1,31 @@
+NAME                      READY   STATUS    RESTARTS   AGE   IP               NODE            NOMINATED NODE   READINESS GATES
+scorer-6c7c4f57b9-b9lds   0/1     Running   0          11s   192.168.29.1     aiops-worker2   <none>           <none>
+scorer-6c7c4f57b9-cwcgg   0/1     Running   0          11s   192.168.29.2     aiops-worker2   <none>           <none>
+scorer-6c7c4f57b9-nd27h   0/1     Running   0          11s   192.168.168.69   aiops-worker    <none>           <none>
+SLICE          READY
+scorer-jqkq8   false,false,false
+LAST SEEN   TYPE      REASON              OBJECT                         MESSAGE
+11s         Normal    Scheduled           pod/scorer-6c7c4f57b9-nd27h    Successfully assigned aiops/scorer-6c7c4f57b9-nd27h to aiops-worker
+11s         Normal    Scheduled           pod/scorer-6c7c4f57b9-b9lds    Successfully assigned aiops/scorer-6c7c4f57b9-b9lds to aiops-worker2
+11s         Normal    SuccessfulCreate    replicaset/scorer-6c7c4f57b9   Created pod: scorer-6c7c4f57b9-cwcgg
+11s         Normal    SuccessfulCreate    replicaset/scorer-6c7c4f57b9   Created pod: scorer-6c7c4f57b9-nd27h
+11s         Normal    ScalingReplicaSet   deployment/scorer              Scaled up replica set scorer-6c7c4f57b9 to 3
+11s         Normal    SuccessfulCreate    replicaset/scorer-6c7c4f57b9   Created pod: scorer-6c7c4f57b9-b9lds
+11s         Normal    Scheduled           pod/scorer-6c7c4f57b9-cwcgg    Successfully assigned aiops/scorer-6c7c4f57b9-cwcgg to aiops-worker2
+10s         Normal    Pulled              pod/scorer-6c7c4f57b9-nd27h    Container image "aiops/scorer:1.0.0" already present on machine
+9s          Normal    Pulled              pod/scorer-6c7c4f57b9-b9lds    Container image "aiops/scorer:1.0.0" already present on machine
+9s          Normal    Created             pod/scorer-6c7c4f57b9-cwcgg    Created container scorer
+9s          Normal    Started             pod/scorer-6c7c4f57b9-cwcgg    Started container scorer
+9s          Normal    Pulled              pod/scorer-6c7c4f57b9-cwcgg    Container image "aiops/scorer:1.0.0" already present on machine
+9s          Normal    Started             pod/scorer-6c7c4f57b9-b9lds    Started container scorer
+9s          Normal    Created             pod/scorer-6c7c4f57b9-b9lds    Created container scorer
+9s          Normal    Created             pod/scorer-6c7c4f57b9-nd27h    Created container scorer
+9s          Normal    Started             pod/scorer-6c7c4f57b9-nd27h    Started container scorer
+6s          Warning   Unhealthy           pod/scorer-6c7c4f57b9-cwcgg    Readiness probe failed: Get "http://192.168.29.2:8080/readyz": dial tcp 192.168.29.2:8080: connect: connection refused
+6s          Warning   Unhealthy           pod/scorer-6c7c4f57b9-nd27h    Readiness probe failed: Get "http://192.168.168.69:8080/readyz": dial tcp 192.168.168.69:8080: connect: connection refused
+6s          Warning   Unhealthy           pod/scorer-6c7c4f57b9-b9lds    Readiness probe failed: Get "http://192.168.29.1:8080/readyz": dial tcp 192.168.29.1:8080: connect: connection refused
+1s          Warning   Unhealthy           pod/scorer-6c7c4f57b9-nd27h    Readiness probe failed: HTTP probe failed with statuscode: 404
+1s          Warning   Unhealthy           pod/scorer-6c7c4f57b9-cwcgg    Readiness probe failed: HTTP probe failed with statuscode: 404
+1s          Warning   Unhealthy           pod/scorer-6c7c4f57b9-b9lds    Readiness probe failed: HTTP probe failed with statuscode: 404
+{"level": "info", "msg": "starting", "version": "1.0.0", "model": "zscore", "port": 8080, "redis": null, "ts": "2026-12-07T19:03:52Z", "pod": "scorer-6c7c4f57b9-b9lds"}
+{"level": "info", "client": "172.18.0.4", "msg": "\"GET /readyz HTTP/1.1\" 404 -", "ts": "2026-12-07T19:03:55Z", "pod": "scorer-6c7c4f57b9-b9lds"}

@@ -1,0 +1,33 @@
+========== DOCKER REPOSITORY CONFIGURATIONS ==========
+/etc/apt/sources.list.d/docker.sources:2:URIs: https://download.docker.com/linux/ubuntu
+/etc/apt/sources.list.d/docker.sources:6:Signed-By: /etc/apt/keyrings/docker.asc
+/etc/apt/sources.list.d/docker.list:1:deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu noble stable
+========== APT SOURCE FILES ==========
+total 24K
+drwxr-xr-x 2 root root 4.0K Dec  7 18:41 .
+drwxr-xr-x 8 root root 4.0K Oct 22  2025 ..
+-rw-r--r-- 1 root root  110 Dec  7 18:41 docker.list
+-rw-r--r-- 1 root root  152 Jun 19 18:25 docker.sources
+-rw-r--r-- 1 root root  113 Jun 19 18:28 helm-stable-debian.list
+-rw-r--r-- 1 root root 3.0K Dec  7 18:30 ubuntu.sources
+========== DOCKER SIGNING KEYS ==========
+total 16K
+drwxr-xr-x 2 root root 4.0K Dec  7 18:41 .
+drwxr-xr-x 8 root root 4.0K Oct 22  2025 ..
+-rw-r--r-- 1 root root 3.8K Jun 19 18:25 docker.asc
+-rw-r--r-- 1 root root 2.7K Dec  7 18:41 docker.gpg
+========== VERIFY DOCKER OPERATION ==========
+Docker version 29.9.0, build f415da8
+active
+========== VERIFY KUBERNETES PRESERVED ==========
+NAME                  STATUS   ROLES           AGE   VERSION
+aiops-control-plane   Ready    control-plane   49m   v1.30.0
+aiops-worker          Ready    <none>          48m   v1.30.0
+aiops-worker2         Ready    <none>          48m   v1.30.0
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+scorer   3/3     3            3           38m
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+prometheus   1/1     1            1           4m44s
+==============================================
+ APT DIAGNOSTIC COMPLETED
+==============================================

@@ -1,0 +1,92 @@
+========== TASK 8.4A: MEMORY SAFETY ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   16G   13G  56% /
+Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+no label, UUID=0114a77f-9575-4352-a1d7-ab94a34ebe9c
+PASS: Temporary swap enabled
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       2.7Gi       297Mi        42Mi       1.1Gi       1.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+NAME            TYPE SIZE USED PRIO
+/swapfile-kcna2 file   2G   0B   -1
+========== VERIFY HPA RECOVERY ==========
+NAME     REFERENCE           TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+scorer   Deployment/scorer   cpu: 2%/60%   3         6         3          7m23s
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+scorer   3/3     3            3           31m
+========== NETWORK POLICY ==========
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-ingress, namespace: aiops}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-scorer-from-ingress, namespace: aiops}
+spec:
+  podSelector:
+    matchLabels: {app: scorer}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: ingress-nginx}
+    ports:
+    - {protocol: TCP, port: 8080}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-scorer-from-probes, namespace: aiops}
+spec:
+  podSelector:
+    matchLabels: {app: scorer}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels: {kubernetes.io/metadata.name: aiops-test}
+      podSelector:
+        matchLabels: {role: probe}
+    ports:
+    - {protocol: TCP, port: 8080}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-redis-from-scorer, namespace: aiops}
+spec:
+  podSelector:
+    matchLabels: {app: redis}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels: {app: scorer}
+    ports:
+    - {protocol: TCP, port: 6379}
+========== SCORER DISCOVERY ==========
+NAME                      READY   STATUS    RESTARTS   AGE     IP               NODE            NOMINATED NODE   READINESS GATES
+scorer-7d4657b894-29v28   1/1     Running   0          10m     192.168.168.86   aiops-worker    <none>           <none>
+scorer-7d4657b894-9xb4w   1/1     Running   0          6m37s   192.168.29.21    aiops-worker2   <none>           <none>
+scorer-7d4657b894-sxqsq   1/1     Running   0          6m37s   192.168.29.22    aiops-worker2   <none>           <none>
+{
+  "labels": {
+    "app": "scorer"
+  },
+  "annotations": {
+    "kubectl.kubernetes.io/restartedAt": "2026-12-07T19:24:47Z",
+    "prometheus.io/port": "8080",
+    "prometheus.io/scrape": "true"
+  },
+  "ports": [
+    [
+      {
+        "containerPort": 8080,
+        "name": "http",
+        "protocol": "TCP"
+      }
+    ]
+  ]
+}
+========== MEMORY SAFETY VERIFIED ==========
